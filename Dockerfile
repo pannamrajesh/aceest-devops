@@ -1,5 +1,5 @@
 # ---- build stage: install dependencies into a virtualenv ----
-FROM python:3.11-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /app
 RUN python -m venv /venv
 ENV PATH="/venv/bin:$PATH"
@@ -7,7 +7,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # ---- runtime stage: small image, non-root user ----
-FROM python:3.11-slim
+FROM python:3.15-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/venv/bin:$PATH" \
